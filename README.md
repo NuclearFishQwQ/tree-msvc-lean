@@ -4,7 +4,7 @@
 
 **Research draft · Independent review welcome**
 
-[Reduction in English](REDUCTION.md) · [中文导读](README.txt) · [Single Lean file](MSVC-Complete.lean) · [Verification log](verification.txt)
+[Reduction in English](REDUCTION.md) · [中文数学证明](REDUCTION.zh-CN.md) · [Lean 中文导读](README.txt) · [Single Lean file](MSVC-Complete.lean) · [Verification log](verification.txt)
 
 This repository presents a candidate proof that **Minimum Sum Vertex Cover (MSVC) is NP-hard even on trees of diameter at most six**. Given a tree and a budget, can its vertices be ordered so that the sum, over all edges, of the earlier endpoint's position is at most the budget? Positions start at 1.
 
