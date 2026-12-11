@@ -39,4 +39,18 @@ MSVC.Cost.explicit_reduction (L : MSVC.Cost.Language) (h : MSVC.Cost.NP L) :
             MSVC.Tree6 (f w).fst (f w).snd.fst ∧ (L w ↔ MSVC.GraphYes (f w).fst (f w).snd.fst (f w).snd.snd)
 'MSVC.Cost.tree_msvc_np_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.Cost.explicit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 11 modules passed.
+Checking FiveShape.lean
+Checking FiveCenter.lean
+Checking FiveMetric.lean
+Checking FiveScan.lean
+Checking FiveTime.lean
+Checking DiameterFive.lean
+'MSVC.Five.diameter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Five.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Five.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Five.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Five.diameter_five_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveOrder.lean
+'MSVC.Five.sortable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Five.sorted_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 modules passed.

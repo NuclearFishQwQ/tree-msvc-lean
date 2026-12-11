@@ -1,36 +1,50 @@
 > **This result was generated entirely by AI.** An OpenAI model developed the reduction, wrote the mathematical argument, and produced the Lean formalization and documentation. I asked the questions and shared the output. I contributed no mathematical ideas, proofs, or code.
 
-# Minimum Sum Vertex Cover on trees of diameter at most six
+# Minimum Sum Vertex Cover on trees of bounded diameter
 
 **Research draft · Independent review welcome**
 
-[qed.bot verification report #25](https://qed.bot/r/25) · [qed.bot result submission and review status](https://qed.bot/thread?id=6)
+Order the vertices of an unweighted tree, starting at position 1. Each edge costs the position of its earlier endpoint. How small can the sum of these costs be?
 
-[Reduction in English](REDUCTION.md) · [中文数学证明](REDUCTION.zh-CN.md) · [Lean 中文导读](README.txt) · [Single Lean file](MSVC-Complete.lean) · [Verification log](verification.txt)
+| Diameter bound | Result | Read the argument | Lean entry point |
+|---|---|---|---|
+| At most 5 | Exact linear-time algorithm | [English](DIAMETER5.md) · [中文](DIAMETER5.zh-CN.md) | [`diameter_five_linear`](DiameterFive.lean) |
+| At most 6 | Candidate NP-hardness proof | [English](REDUCTION.md) · [中文](REDUCTION.zh-CN.md) | [`original_x3c` and `tree_msvc_np_hard`](Main.lean) |
 
-This repository presents a candidate proof that **Minimum Sum Vertex Cover (MSVC) is NP-hard even on trees of diameter at most six**. Given a tree and a budget, can its vertices be ordered so that the sum, over all edges, of the earlier endpoint's position is at most the budget? Positions start at 1.
+[Run the Python solver](msvc_diameter5.py) · [Lean 中文导读](README.txt) · [Local verification log](verification.txt)
 
-The key construction adds stars to make a prescribed sequence of indegree counts an arithmetic progression. An exact identity then charges both a wrong coverage count and a partially selected triple. The entire tree fits within three edges of one root.
+**Diameter five.** Removing a central edge leaves two trees of height at most two. Once the centre indegrees are fixed, the remaining choices follow from an exchange argument. Two scans find the optimum. Lean proves the optimal value and a bound of $45n+2$ counted steps in the [specified cost model](DIAMETER5.md#what-the-bound-counts). The Python implementation also returns an optimal permutation.
 
-**Verification and review.** qed.bot rebuilt the [single Lean file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean) and checked all 322 theorems. None depended on `sorry` or nonstandard axioms. The checker did not compare the main theorem with an independent formal statement of the problem. The argument has not undergone independent peer review. No priority claim is made.
+**Diameter six.** [qed.bot verification report #25](https://qed.bot/r/25) · [qed.bot result submission and review status](https://qed.bot/thread?id=6). These links concern the hardness result only. The report covers the [earlier single file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean). All 322 theorems there passed with standard axioms and no `sorry`. The checker did not compare the statement to an independent specification. The new diameter-five modules have been checked locally.
+
+Neither result has undergone independent peer review. No priority claim is made.
 
 ## Where to start
 
+- **Linear algorithm.** [DiameterFive.lean](DiameterFive.lean) connects the executable solver to the original edge objective. [FiveOrder.lean](FiveOrder.lean) proves the reconstruction rule for a centred tree. [Cross-checks](tests/crosscheck.py) compare Lean and Python with an independent subset DP.
 - **Graph algorithms.** Read the [direct reduction from Exact Cover by 3-Sets](REDUCTION.md). It can be assessed independently of the definition of NP used here. The corresponding formal statements are [`original_x3c`](Main.lean#L150) and [`triples_fast`](Triples.lean).
 - **Lean.** Start with [`realizes_tree`](Gadget.lean), [`graph_iff`](Proof.lean) and [`smallTree`](Main.lean). These connect the degree argument to actual edges and vertex permutations, including the diameter guarantee.
 - **Complexity theory.** Read [`explicit_reduction`](Main.lean) alongside [the verifier definition](Verifier.lean) and [the program and cost model](Machine.lean).
 
 ## Reproduce the checks
 
-With Lean 4.19.0 installed, run the following from the repository root. Only Lean's bundled `Std` is used.
+With Lean 4.19.0 installed, run the following from the repository root. Both results use only Lean's bundled `Std`.
+
+```sh
+lake build
+# Optional cross-check, Python 3.10 or later
+python tests/crosscheck.py
+```
+
+For a fresh build of all 18 modules with warnings treated as errors, run `sh check.sh` on Linux or macOS, or `./check.ps1` in PowerShell. The [modular check log](verification.txt) was produced on Windows.
+
+The [standalone file](MSVC-Complete.lean) and [its log](single-check.txt) cover the hardness proof only. To reproduce that check separately, run
 
 ```sh
 lean -t 0 -DwarningAsError=true MSVC-Complete.lean
 ```
 
-To check the eleven individual modules instead, run `sh check.sh` on Linux or macOS, or `./check.ps1` in PowerShell. Each run creates a fresh local build directory. The included [modular](verification.txt) and [single-file](single-check.txt) logs were obtained on Windows. The main theorem reports only `propext`, `Classical.choice` and `Quot.sound`.
-
-## Scope of the formal claim
+## Scope of the hardness claim
 
 The direct X3C route takes triples of distinct elements in the explicit universe $\{0,\ldots,3q-1\}$. The general route starts with polynomial-time uniform NAND verifier circuits, encodes their constraints as CNF, and reduces the resulting coverage problem to the same tree construction. Both YES and NO instances produce valid trees.
 
@@ -42,4 +56,4 @@ Please [open an issue](https://github.com/NuclearFishQwQ/tree-msvc-lean/issues) 
 
 ## Background
 
-Biniaz, De Carufel, Maheshwari, Odak and Smid describe the status of MSVC on trees on page 2 of [*Minimum Sum Vertex Cover via Minimum Vertex Cover*, ISAAC 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2026.11). The candidate reduction here is independent of that paper.
+Biniaz, De Carufel, Maheshwari, Odak and Smid describe the status of MSVC on trees on page 2 of [*Minimum Sum Vertex Cover via Minimum Vertex Cover*, ISAAC 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2026.11). Observations 5 and 10 give the ordering properties used in the diameter-five argument. See the [comparison with their results](DIAMETER5.md#relation-to-isaac-2026).

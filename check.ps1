@@ -8,14 +8,16 @@ try {
   $env:LEAN_PATH = $build
   & $Lean --version
   if ($LASTEXITCODE -ne 0) { throw "Lean unavailable" }
-  foreach ($name in @("Proof","Branch","Compose","Gadget","Formula","Machine","Primitives","Time","Verifier","Triples","Main")) {
+  $modules = @("Proof","Branch","Compose","Gadget","Formula","Machine","Primitives","Time","Verifier","Triples","Main",
+               "FiveShape","FiveCenter","FiveMetric","FiveScan","FiveTime","DiameterFive","FiveOrder")
+  foreach ($name in $modules) {
     Write-Output ("Checking " + $name + ".lean")
     $src = Join-Path $PSScriptRoot ($name + ".lean")
     $target = Join-Path $build ($name + ".olean")
     & $Lean -t 0 '-DwarningAsError=true' -o $target $src
     if ($LASTEXITCODE -ne 0) { throw ("Lean check failed in " + $name) }
   }
-  Write-Output "All 11 modules passed."
+  Write-Output "All $($modules.Length) modules passed."
 } finally {
   $env:LEAN_PATH = $oldPath
   Pop-Location

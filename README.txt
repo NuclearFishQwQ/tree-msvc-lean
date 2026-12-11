@@ -4,13 +4,20 @@
 树上 Minimum Sum Vertex Cover 的 Lean 4 证明
 ==========================================
 
+直径至多 5 的线性算法
+  题解见 DIAMETER5.zh-CN.md，主定理为 DiameterFive.lean 中的
+  MSVC.Five.diameter_five_linear。FiveOrder.lean 证明中心边表示下的排列恢复规则。
+  运行 lake build 检查全部 18 个模块。运行 python tests/crosscheck.py 可对拍。
+  第 25 号 qed.bot 报告仅覆盖早先的困难性证明。
+
+以下内容介绍直径至多 6 的困难性归约。
 主定理    MSVC.Cost.tree_msvc_np_hard
 展开版    MSVC.Cost.explicit_reduction
 直接路线  MSVC.Cost.original_x3c 和 MSVC.Cost.triples_fast
 
-本工程使用 Lean 4.19.0 自带的 Std。包含 11 个源文件、两个检查脚本和一次从空目录
-开始的检查记录。无需 Mathlib，无需下载其他 Lean 包。MSVC-Complete.lean 将相同的
-声明合并进一个文件，可以独立检查。以下行号均指单文件版。
+本工程使用 Lean 4.19.0 自带的 Std。困难性部分包含 11 个模块，线性算法另有 7 个模块。
+无需 Mathlib，无需下载其他 Lean 包。MSVC-Complete.lean 将困难性部分单独合并进一个
+文件，可以独立检查。以下行号均指该单文件版。
 
 一、检查方法
 
