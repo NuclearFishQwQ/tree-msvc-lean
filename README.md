@@ -1,3 +1,5 @@
+> **This result was generated entirely by AI.** An OpenAI model developed the reduction, wrote the mathematical argument, and produced the Lean formalization and documentation. I asked the questions and shared the output. I contributed no mathematical ideas, proofs, or code.
+
 # Minimum Sum Vertex Cover on trees of diameter at most six
 
 **Research draft · Independent review welcome**
@@ -8,7 +10,7 @@ This repository presents a candidate proof that **Minimum Sum Vertex Cover (MSVC
 
 The key construction adds stars to make a prescribed sequence of indegree counts an arithmetic progression. An exact identity then charges both a wrong coverage count and a partially selected triple. The entire tree fits within three edges of one root.
 
-**Provenance.** An OpenAI model generated the main reduction, the Lean formalization and substantial parts of the exposition in a conversation with the repository owner. The code has been checked locally with Lean 4.19.0. The argument has not undergone independent peer review. No priority claim is made.
+**Review status.** The code has been checked locally with Lean 4.19.0. The argument has not undergone independent peer review. No priority claim is made.
 
 ## Where to start
 
