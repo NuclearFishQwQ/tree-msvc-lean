@@ -1,0 +1,5 @@
+.check-*/
+.lake/
+*.olean
+*.ilean
+.DS_Store

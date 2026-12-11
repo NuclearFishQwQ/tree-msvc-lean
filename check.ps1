@@ -1,0 +1,22 @@
+param([string]$Lean = "lean")
+$ErrorActionPreference = "Stop"
+$oldPath = $env:LEAN_PATH
+Push-Location -LiteralPath $PSScriptRoot
+try {
+  $build = Join-Path $PSScriptRoot (".check-" + [guid]::NewGuid().ToString("N"))
+  New-Item -ItemType Directory -Path $build | Out-Null
+  $env:LEAN_PATH = $build
+  & $Lean --version
+  if ($LASTEXITCODE -ne 0) { throw "Lean unavailable" }
+  foreach ($name in @("Proof","Branch","Compose","Gadget","Formula","Machine","Primitives","Time","Verifier","Triples","Main")) {
+    Write-Output ("Checking " + $name + ".lean")
+    $src = Join-Path $PSScriptRoot ($name + ".lean")
+    $target = Join-Path $build ($name + ".olean")
+    & $Lean -t 0 '-DwarningAsError=true' -o $target $src
+    if ($LASTEXITCODE -ne 0) { throw ("Lean check failed in " + $name) }
+  }
+  Write-Output "All 11 modules passed."
+} finally {
+  $env:LEAN_PATH = $oldPath
+  Pop-Location
+}

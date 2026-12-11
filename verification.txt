@@ -1,0 +1,42 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Proof.lean
+'MSVC.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.best_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.normalized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.normalize_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.graph_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+(33, 871, 14270, 8442482)
+(33, 871, 14270, 8442482)
+'MSVC.Demo.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Demo.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branch.lean
+Checking Compose.lean
+Checking Gadget.lean
+'MSVC.realizes_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Formula.lean
+'MSVC.SAT.sat_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Machine.lean
+Checking Primitives.lean
+Checking Time.lean
+'MSVC.Cost.compile_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Verifier.lean
+Checking Triples.lean
+'MSVC.Cost.triples_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Cost.triples_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main.lean
+'MSVC.smallTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Cost.original_x3c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Cost.ordinary_budget' depends on axioms: [propext, Quot.sound]
+MSVC.Cost.tree_msvc_np_hard : MSVC.Cost.NPHard MSVC.Cost.TreeMSVC
+MSVC.Cost.explicit_reduction (L : MSVC.Cost.Language) (h : MSVC.Cost.NP L) :
+  ∃ f c p,
+    MSVC.Cost.Run f c ∧
+      MSVC.Cost.Poly p ∧
+        ∀ (w : MSVC.Cost.Bits),
+          c w + MSVC.Cost.wt (f w) ≤ p (List.length w) ∧
+            MSVC.Tree6 (f w).fst (f w).snd.fst ∧ (L w ↔ MSVC.GraphYes (f w).fst (f w).snd.fst (f w).snd.snd)
+'MSVC.Cost.tree_msvc_np_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Cost.explicit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 modules passed.
