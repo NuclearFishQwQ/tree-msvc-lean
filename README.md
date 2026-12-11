@@ -4,13 +4,15 @@
 
 **Research draft · Independent review welcome**
 
+[qed.bot verification report #25](https://qed.bot/r/25) · [qed.bot result submission and review status](https://qed.bot/thread?id=6)
+
 [Reduction in English](REDUCTION.md) · [中文数学证明](REDUCTION.zh-CN.md) · [Lean 中文导读](README.txt) · [Single Lean file](MSVC-Complete.lean) · [Verification log](verification.txt)
 
 This repository presents a candidate proof that **Minimum Sum Vertex Cover (MSVC) is NP-hard even on trees of diameter at most six**. Given a tree and a budget, can its vertices be ordered so that the sum, over all edges, of the earlier endpoint's position is at most the budget? Positions start at 1.
 
 The key construction adds stars to make a prescribed sequence of indegree counts an arithmetic progression. An exact identity then charges both a wrong coverage count and a partially selected triple. The entire tree fits within three edges of one root.
 
-**Review status.** The code has been checked locally with Lean 4.19.0. The argument has not undergone independent peer review. No priority claim is made.
+**Verification and review.** qed.bot rebuilt the [single Lean file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean) and checked all 322 theorems. None depended on `sorry` or nonstandard axioms. The checker did not compare the main theorem with an independent formal statement of the problem. The argument has not undergone independent peer review. No priority claim is made.
 
 ## Where to start
 
