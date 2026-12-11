@@ -1,5 +1,7 @@
 # 直径至多 5 的树上，怎样在线性时间内求 MSVC？
 
+> **AI 使用说明**　根据仓库所有者提供的信息，算法、证明、Lean 形式化、Python 程序和本文均由 OpenAI 的 **GPT 6.2 sol high** 完成。仓库所有者只提出问题并分享结果。
+
 [English](DIAMETER5.md) · [Lean 主定理](DiameterFive.lean) · [Python 实现](msvc_diameter5.py)
 
 给一棵 $n$ 个点的无权树，把 $1,\ldots,n$ 各用一次，记点 $v$ 拿到的数为 $r_v$。要求最小化

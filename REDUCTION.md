@@ -1,5 +1,7 @@
 # From exact cover to a tree of radius at most three
 
+> **AI disclosure.** OpenAI’s **GPT 6.2 sol high** generated the reduction, proof, Lean formalization and exposition in full. The repository owner provided the model name, asked the questions and shared the results.
+
 [Project home](README.md) · [Lean statements](Main.lean) · [X3C input](Triples.lean)
 
 This is the direct X3C argument. Its only complexity-theoretic starting point is the standard NP-completeness of Exact Cover by 3-Sets. The separate circuit development in the repository does not assume that result.

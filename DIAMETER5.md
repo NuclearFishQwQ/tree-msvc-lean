@@ -1,5 +1,7 @@
 # Exact MSVC in linear time on trees of diameter at most five
 
+> **AI disclosure.** OpenAI’s **GPT 6.2 sol high** generated the algorithm, proof, Lean formalization, Python implementation and exposition in full. The repository owner provided the model name, asked the questions and shared the results.
+
 [中文题解](DIAMETER5.zh-CN.md) · [Lean theorem](DiameterFive.lean) · [Python solver](msvc_diameter5.py)
 
 Assign the ranks $1,\ldots,n$ bijectively to the vertices of an unweighted tree. Minimum Sum Vertex Cover asks for the minimum of

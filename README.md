@@ -1,4 +1,4 @@
-> **This result was generated entirely by AI.** An OpenAI model developed the reduction, wrote the mathematical argument, and produced the Lean formalization and documentation. I asked the questions and shared the output. I contributed no mathematical ideas, proofs, or code.
+> **Both results were generated entirely by AI.** I used OpenAI’s **GPT 6.2 sol high** for the algorithm, reduction, proofs, Lean formalization, code and documentation. I only asked questions and shared the results. I contributed no mathematical ideas, proofs or code.
 
 # Minimum Sum Vertex Cover on trees of bounded diameter
 
