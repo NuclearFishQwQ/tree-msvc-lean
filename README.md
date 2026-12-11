@@ -4,6 +4,10 @@
 
 **Research draft · Independent review welcome**
 
+**Both proofs in one file** · [View `MSVC-Both.lean`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [Download the Lean source](https://raw.githubusercontent.com/NuclearFishQwQ/tree-msvc-lean/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [qed.bot verification report #27](https://qed.bot/r/27)
+
+qed.bot rebuilt the combined file at commit `1516809` and checked **430 theorems** across both results. All use only standard axioms, and none depends on `sorry`. The checker did not compare the formal statements with an independent specification.
+
 Order the vertices of an unweighted tree, starting at position 1. Each edge costs the position of its earlier endpoint. How small can the sum of these costs be?
 
 | Diameter bound | Result | Read the argument | Lean entry point |
@@ -15,7 +19,7 @@ Order the vertices of an unweighted tree, starting at position 1. Each edge cost
 
 **Diameter five.** Removing a central edge leaves two trees of height at most two. Once the centre indegrees are fixed, the remaining choices follow from an exchange argument. Two scans find the optimum. Lean proves the optimal value and a bound of $45n+2$ counted steps in the [specified cost model](DIAMETER5.md#what-the-bound-counts). The Python implementation also returns an optimal permutation.
 
-**Diameter six.** [qed.bot verification report #25](https://qed.bot/r/25) · [qed.bot result submission and review status](https://qed.bot/thread?id=6). These links concern the hardness result only. The report covers the [earlier single file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean). All 322 theorems there passed with standard axioms and no `sorry`. The checker did not compare the statement to an independent specification. The new diameter-five modules have been checked locally.
+**Diameter six.** The reduction encodes Exact Cover by 3-Sets in a tree of depth at most three. The [qed.bot submission and review thread](https://qed.bot/thread?id=6) concerns this hardness claim. The earlier [verification report #25](https://qed.bot/r/25) covers the 322 theorems in the [hardness-only file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean).
 
 Neither result has undergone independent peer review. No priority claim is made.
 
@@ -28,7 +32,13 @@ Neither result has undergone independent peer review. No priority claim is made.
 
 ## Reproduce the checks
 
-With Lean 4.19.0 installed, run the following from the repository root. Both results use only Lean's bundled `Std`.
+Both proofs use only Lean 4.19.0's bundled `Std`. To reproduce the combined check, [save the file checked in report #27](https://raw.githubusercontent.com/NuclearFishQwQ/tree-msvc-lean/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) as `MSVC-Both.lean` and run this command in the same directory.
+
+```sh
+lean -t 0 -DwarningAsError=true MSVC-Both.lean
+```
+
+To build the modular proofs, run the following from the repository root.
 
 ```sh
 lake build
@@ -38,7 +48,7 @@ python tests/crosscheck.py
 
 For a fresh build of all 18 modules with warnings treated as errors, run `sh check.sh` on Linux or macOS, or `./check.ps1` in PowerShell. The [modular check log](verification.txt) was produced on Windows.
 
-The [standalone file](MSVC-Complete.lean) and [its log](single-check.txt) cover the hardness proof only. To reproduce that check separately, run
+The earlier [`MSVC-Complete.lean`](MSVC-Complete.lean) and [its log](single-check.txt) cover the hardness proof only. To reproduce that check separately, run
 
 ```sh
 lean -t 0 -DwarningAsError=true MSVC-Complete.lean
