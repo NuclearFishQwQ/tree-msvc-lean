@@ -1174,8 +1174,8 @@ theorem no : ¬ NormalizedYes (sample abf) := by
 def stats (I : Instance 6) :=
   (width I, height I, 1 + (stars I).length + I.rows.length +
     (base I).length + leafCount I, limit2 I)
-#eval stats (sample defRow)
-#eval stats (sample abf)
+-- Proof.lean prints the two example sizes when checked separately.
+
 end MSVC.Demo
 #print axioms MSVC.Demo.yes
 #print axioms MSVC.Demo.no

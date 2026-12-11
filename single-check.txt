@@ -6,8 +6,6 @@ lean -t 0 -DwarningAsError=true MSVC-Complete.lean
 'MSVC.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.normalize_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.graph_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-(33, 871, 14270, 8442482)
-(33, 871, 14270, 8442482)
 'MSVC.Demo.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.Demo.no' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.realizes_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
