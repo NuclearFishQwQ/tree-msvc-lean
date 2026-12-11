@@ -3644,7 +3644,7 @@ theorem candidates (ha : Pos A) (hb : Pos B) :
 end MSVC.Five
 
 /- ===================== 13  FiveCenter.lean ===================== -/
-/- The input is the repository's arbitrary rooted tree syntax B. In a join the
+/- The input is the repository's arbitrary rooted tree representation B. In a join the
    two roots are adjacent and the left root is retained. No centre is supplied. -/
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
