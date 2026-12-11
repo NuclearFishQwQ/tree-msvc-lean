@@ -1,0 +1,9 @@
+name = "tree-msvc-lean"
+defaultTargets = ["TreeMSVC"]
+
+[[lean_lib]]
+name = "TreeMSVC"
+roots = [
+  "Branch", "Compose", "Formula", "Gadget", "Machine", "Main",
+  "Primitives", "Proof", "Time", "Triples", "Verifier"
+]
