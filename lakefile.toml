@@ -7,3 +7,11 @@ roots = [
   "Branch", "Compose", "Formula", "Gadget", "Machine", "Main",
   "Primitives", "Proof", "Time", "Triples", "Verifier"
 ]
+
+# This branch supplies the cache executable used by the remote checker.
+# MSVC-Complete.lean still imports only Std and is identical to the main branch.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
