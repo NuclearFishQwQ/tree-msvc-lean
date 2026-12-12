@@ -53,4 +53,24 @@ Checking DiameterFive.lean
 Checking FiveOrder.lean
 'MSVC.Five.sortable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MSVC.Five.sorted_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 18 modules passed.
+Checking DegreeArithmetic.lean
+Checking DegreeStations.lean
+Checking DegreeSpine.lean
+Checking DegreeChains.lean
+Checking DegreeConstruction.lean
+Checking DegreeReduction.lean
+Checking DegreeBounds.lean
+Checking DegreeSize.lean
+Checking DegreeTheorem.lean
+'MSVC.Degree.explicit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DegreeBudget.lean
+Checking DegreeClique.lean
+Checking DegreeCliqueCorrect.lean
+Checking DegreeCliqueFinal.lean
+'MSVC.Degree.Clique.clique_to_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DegreeCliqueSize.lean
+'MSVC.Degree.Clique.clique_to_tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DegreePathwidth.lean
+'MSVC.Degree.tree_pathwidth_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSVC.Degree.degree_hardness_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 33 modules passed.

@@ -1,12 +1,14 @@
-> **Both results were generated entirely by AI.** I used OpenAI’s **GPT 6.2 sol high** for the algorithm, reduction, proofs, Lean formalization, code and documentation. I only asked questions and shared the results. I contributed no mathematical ideas, proofs or code.
+> **AI disclosure.** I used OpenAI’s **GPT 6.2 sol high** for the original algorithm, reductions, proofs, Lean formalization, code and documentation. I asked questions and shared the results. I contributed no mathematical ideas, proofs or code.
 
-# Minimum Sum Vertex Cover on trees of bounded diameter
+# Minimum Sum Vertex Cover on trees
 
 **Research draft · Independent review welcome**
 
-**Both proofs in one file** · [View `MSVC-Both.lean`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [Download the Lean source](https://raw.githubusercontent.com/NuclearFishQwQ/tree-msvc-lean/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [qed.bot verification report #27](https://qed.bot/r/27)
+**Maximum degree.** A reduction from $k$-Clique gives W[1]-hardness for tree MSVC parameterized by maximum degree $\Delta$, even on trees of pathwidth at most two. Under ETH, it rules out exact algorithms running in $f(\Delta)n^{o(\Delta)}$ time. Lean verifies both directions of the explicit reduction, maximum degree $8k+7$, pathwidth at most two and an output size bound of $g(k)(N+1)^4$ vertices for an $N$-vertex source graph. The complexity corollaries use a separate analysis of the construction on adjacency-matrix input and standard results for Clique. The repository owner used **Gemini 4 Neon medium** to review the mathematics. [Lean theorem](DegreePathwidth.lean#L216) · [Chinese notes and verification scope](DEGREE.zh-CN.md)
 
-qed.bot rebuilt the combined file at commit `1516809` and checked **430 theorems** across both results. All use only standard axioms, and none depends on `sorry`. The checker did not compare the formal statements with an independent specification.
+**Both diameter proofs in one file** · [View `MSVC-Both.lean`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [Download the Lean source](https://raw.githubusercontent.com/NuclearFishQwQ/tree-msvc-lean/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [qed.bot verification report #27](https://qed.bot/r/27)
+
+qed.bot rebuilt the diameter proofs at commit `1516809` and checked **430 theorems**. All use only standard axioms, and none depends on `sorry`. The checker did not compare the formal statements with an independent specification.
 
 Order the vertices of an unweighted tree, starting at position 1. Each edge costs the position of its earlier endpoint. How small can the sum of these costs be?
 
@@ -21,10 +23,11 @@ Order the vertices of an unweighted tree, starting at position 1. Each edge cost
 
 **Diameter six.** The reduction encodes Exact Cover by 3-Sets in a tree of depth at most three. The [qed.bot submission and review thread](https://qed.bot/thread?id=6) concerns this hardness claim. The earlier [verification report #25](https://qed.bot/r/25) covers the 322 theorems in the [hardness-only file at commit `a700250`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/a700250a9edf618f7740a92080432e0b570faa9e/MSVC-Complete.lean).
 
-Neither result has undergone independent peer review. No priority claim is made.
+These results are research drafts awaiting peer review.
 
 ## Where to start
 
+- **Maximum degree.** [DEGREE.zh-CN.md](DEGREE.zh-CN.md) introduces the reduction and its complexity bounds. [DegreeStations.lean](DegreeStations.lean) and [DegreeChains.lean](DegreeChains.lean) verify the two alternating choices on each item path. [DegreePathwidth.lean](DegreePathwidth.lean#L216) gathers the equivalence, graph properties and size bounds.
 - **Linear algorithm.** [DiameterFive.lean](DiameterFive.lean) connects the executable solver to the original edge objective. [FiveOrder.lean](FiveOrder.lean) proves the reconstruction rule for a centred tree. [Cross-checks](tests/crosscheck.py) compare Lean and Python with an independent subset DP.
 - **Graph algorithms.** Read the [direct reduction from Exact Cover by 3-Sets](REDUCTION.md). It can be assessed independently of the definition of NP used here. The corresponding formal statements are [`original_x3c`](Main.lean#L150) and [`triples_fast`](Triples.lean).
 - **Lean.** Start with [`realizes_tree`](Gadget.lean), [`graph_iff`](Proof.lean) and [`smallTree`](Main.lean). These connect the degree argument to actual edges and vertex permutations, including the diameter guarantee.
@@ -46,7 +49,7 @@ lake build
 python tests/crosscheck.py
 ```
 
-For a fresh build of all 18 modules with warnings treated as errors, run `sh check.sh` on Linux or macOS, or `./check.ps1` in PowerShell. The [modular check log](verification.txt) was produced on Windows.
+For a fresh build of all 33 modules with warnings treated as errors, run `sh check.sh` on Linux or macOS, or `./check.ps1` in PowerShell. The [modular check log](verification.txt) was produced on Windows.
 
 The earlier [`MSVC-Complete.lean`](MSVC-Complete.lean) and [its log](single-check.txt) cover the hardness proof only. To reproduce that check separately, run
 

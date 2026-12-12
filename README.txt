@@ -1,14 +1,19 @@
-两项成果均完全由 AI 生成。我使用的模型配置为 OpenAI 的 GPT 6.2 sol high。
+此前的直径结果完全由 AI 生成。我使用的模型配置为 OpenAI 的 GPT 6.2 sol high。
 算法、归约、数学证明、Lean 形式化、程序和说明文档均由该模型完成。
-作为仓库所有者，我只提出问题并分享结果，没有贡献数学思路、证明或代码。
+作为仓库所有者，我提出问题、分享结果并复核材料。
 
 树上 Minimum Sum Vertex Cover 的 Lean 4 证明
 ==========================================
 
+最大度参数化的困难性
+  主定理是 DegreePathwidth.lean 中的 MSVC.Degree.degree_hardness_reduction。
+  详见 DEGREE.zh-CN.md。项目所有者使用 Gemini 4 Neon medium 复核这一结果。
+  从空目录运行检查脚本可验证全部 33 个模块。
+
 直径至多 5 的线性算法
   题解见 DIAMETER5.zh-CN.md，主定理为 DiameterFive.lean 中的
   MSVC.Five.diameter_five_linear。FiveOrder.lean 证明中心边表示下的排列恢复规则。
-  运行 lake build 检查全部 18 个模块。运行 python tests/crosscheck.py 可对拍。
+  运行 lake build 可编译工程。运行 python tests/crosscheck.py 可对拍。
   第 25 号 qed.bot 报告仅覆盖早先的困难性证明。
 
 以下内容介绍直径至多 6 的困难性归约。

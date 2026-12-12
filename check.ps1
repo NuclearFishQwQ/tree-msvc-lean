@@ -9,7 +9,11 @@ try {
   & $Lean --version
   if ($LASTEXITCODE -ne 0) { throw "Lean unavailable" }
   $modules = @("Proof","Branch","Compose","Gadget","Formula","Machine","Primitives","Time","Verifier","Triples","Main",
-               "FiveShape","FiveCenter","FiveMetric","FiveScan","FiveTime","DiameterFive","FiveOrder")
+               "FiveShape","FiveCenter","FiveMetric","FiveScan","FiveTime","DiameterFive","FiveOrder",
+               "DegreeArithmetic","DegreeStations","DegreeSpine","DegreeChains",
+               "DegreeConstruction","DegreeReduction","DegreeBounds","DegreeSize","DegreeTheorem",
+               "DegreeBudget","DegreeClique","DegreeCliqueCorrect","DegreeCliqueFinal",
+               "DegreeCliqueSize","DegreePathwidth")
   foreach ($name in $modules) {
     Write-Output ("Checking " + $name + ".lean")
     $src = Join-Path $PSScriptRoot ($name + ".lean")

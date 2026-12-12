@@ -6,5 +6,9 @@ name = "TreeMSVC"
 roots = [
   "Branch", "Compose", "Formula", "Gadget", "Machine", "Main",
   "Primitives", "Proof", "Time", "Triples", "Verifier",
-  "FiveShape", "FiveCenter", "FiveMetric", "FiveScan", "FiveTime", "DiameterFive", "FiveOrder"
+  "FiveShape", "FiveCenter", "FiveMetric", "FiveScan", "FiveTime", "DiameterFive", "FiveOrder",
+  "DegreeArithmetic", "DegreeStations", "DegreeSpine", "DegreeChains",
+  "DegreeConstruction", "DegreeReduction", "DegreeBounds", "DegreeSize",
+  "DegreeTheorem", "DegreeBudget", "DegreeClique", "DegreeCliqueCorrect",
+  "DegreeCliqueFinal", "DegreeCliqueSize", "DegreePathwidth"
 ]
