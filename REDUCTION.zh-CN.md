@@ -1,5 +1,3 @@
-# 树上 Minimum Sum Vertex Cover 为什么难
-
 > **AI 使用说明**　根据仓库所有者提供的信息，归约、证明、Lean 形式化和本文均由 OpenAI 的 **GPT 6.2 sol high** 完成。本文根据 [Nuclear_Fish_cyq 在洛谷发布的原文](https://www.luogu.com.cn/article/yc774dji)重新整理。成果尚未经独立同行评审，欢迎检查构造和形式化定义。
 
 [仓库首页](README.md) · [English proof](REDUCTION.md) · [Lean 阅读指南](README.txt) · [单文件证明](MSVC-Complete.lean)
