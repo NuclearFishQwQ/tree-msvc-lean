@@ -29,3 +29,5 @@
 ## 本地检查
 
 需要 Lean 4.19.0。工程只使用标准库，`lake build` 可编译全部模块。Windows 下可用 `./check.ps1` 从空编译目录检查并把警告视为错误。Linux 和 macOS 下运行 `sh check.sh`。汇总定理的 `#print axioms` 位于 [DegreePathwidth.lean](DegreePathwidth.lean) 文件末尾。具体输出见 [verification.txt](verification.txt)。
+
+[qed.bot 第 28 号报告](https://qed.bot/r/28)复核了[提交 `1ff1357` 的单文件版](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1ff135761f8462608947b867921ec69c3f59bed0/MSVC-Degree.lean)，包括主定理在内的 618 个定理全部通过，仅依赖标准公理，无 `sorry`。报告中独立命题比对一项为未执行。[成果登记补充说明](https://qed.bot/thread?id=6#comment-4)

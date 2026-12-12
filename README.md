@@ -6,6 +6,10 @@
 
 **Maximum degree.** A reduction from $k$-Clique gives W[1]-hardness for tree MSVC parameterized by maximum degree $\Delta$, even on trees of pathwidth at most two. Under ETH, it rules out exact algorithms running in $f(\Delta)n^{o(\Delta)}$ time. Lean verifies both directions of the explicit reduction, maximum degree $8k+7$, pathwidth at most two and an output size bound of $g(k)(N+1)^4$ vertices for an $N$-vertex source graph. The complexity corollaries use a separate analysis of the construction on adjacency-matrix input and standard results for Clique. The repository owner used **Gemini 4 Neon medium** to review the mathematics. [Lean theorem](DegreePathwidth.lean#L216) · [Chinese notes and verification scope](DEGREE.zh-CN.md)
 
+[Maximum-degree verification report #28](https://qed.bot/r/28) · [Single-file source at the checked commit](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1ff135761f8462608947b867921ec69c3f59bed0/MSVC-Degree.lean) · [Update in the review thread](https://qed.bot/thread?id=6#comment-4)
+
+Report #28 checked `MSVC.Degree.degree_hardness_reduction` and 617 other theorems at commit `1ff1357`. All passed with standard axioms and no `sorry`. The report labels the statement comparison “statement not compared.”
+
 **Both diameter proofs in one file** · [View `MSVC-Both.lean`](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [Download the Lean source](https://raw.githubusercontent.com/NuclearFishQwQ/tree-msvc-lean/1516809acec72f677bf342a31bb1541aa1f23e01/MSVC-Both.lean) · [qed.bot verification report #27](https://qed.bot/r/27)
 
 qed.bot rebuilt the diameter proofs at commit `1516809` and checked **430 theorems**. All use only standard axioms, and none depends on `sorry`. The checker did not compare the formal statements with an independent specification.
