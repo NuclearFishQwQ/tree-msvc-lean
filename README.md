@@ -4,7 +4,7 @@
 
 **Research draft · Independent review welcome**
 
-**Maximum degree.** A reduction from $k$-Clique gives W[1]-hardness for tree MSVC parameterized by maximum degree $\Delta$, even on trees of pathwidth at most two. Under ETH, it rules out exact algorithms running in $f(\Delta)n^{o(\Delta)}$ time. Lean verifies both directions of the explicit reduction, maximum degree $8k+7$, pathwidth at most two and an output size bound of $g(k)(N+1)^4$ vertices for an $N$-vertex source graph. The complexity corollaries use a separate analysis of the construction on adjacency-matrix input and standard results for Clique. The repository owner used **Gemini 4 Neon medium** to review the mathematics. [Lean theorem](DegreePathwidth.lean#L216) · [Chinese notes and verification scope](DEGREE.zh-CN.md)
+**Maximum degree.** A reduction from $k$-Clique gives W[1]-hardness for tree MSVC parameterized by maximum degree $\Delta$, even on trees of pathwidth at most two. Under ETH, it rules out exact algorithms running in $f(\Delta)n^{o(\Delta)}$ time. Lean verifies both directions of the explicit reduction, maximum degree $8k+7$, pathwidth at most two and an output size bound of $g(k)(N+1)^4$ vertices for an $N$-vertex source graph. The complexity corollaries use a separate analysis of the construction on adjacency-matrix input and standard results for Clique. The repository owner used **Gemini 4 Neon medium** to review the mathematics. [Lean theorem](DegreePathwidth.lean#L216) · [English notes and verification scope](DEGREE.md) · [Chinese notes and verification scope](DEGREE.zh-CN.md)
 
 [Maximum-degree verification report #28](https://qed.bot/r/28) · [Single-file source at the checked commit](https://github.com/NuclearFishQwQ/tree-msvc-lean/blob/1ff135761f8462608947b867921ec69c3f59bed0/MSVC-Degree.lean) · [Update in the review thread](https://qed.bot/thread?id=6#comment-4)
 
@@ -31,7 +31,7 @@ These results are research drafts awaiting peer review.
 
 ## Where to start
 
-- **Maximum degree.** [DEGREE.zh-CN.md](DEGREE.zh-CN.md) introduces the reduction and its complexity bounds. [DegreeStations.lean](DegreeStations.lean) and [DegreeChains.lean](DegreeChains.lean) verify the two alternating choices on each item path. [DegreePathwidth.lean](DegreePathwidth.lean#L216) gathers the equivalence, graph properties and size bounds.
+- **Maximum degree.** [DEGREE.md](DEGREE.md) ([中文](DEGREE.zh-CN.md)) introduces the reduction and its complexity bounds. [DegreeStations.lean](DegreeStations.lean) and [DegreeChains.lean](DegreeChains.lean) verify the two alternating choices on each item path. [DegreePathwidth.lean](DegreePathwidth.lean#L216) gathers the equivalence, graph properties and size bounds.
 - **Linear algorithm.** [DiameterFive.lean](DiameterFive.lean) connects the executable solver to the original edge objective. [FiveOrder.lean](FiveOrder.lean) proves the reconstruction rule for a centred tree. [Cross-checks](tests/crosscheck.py) compare Lean and Python with an independent subset DP.
 - **Graph algorithms.** Read the [direct reduction from Exact Cover by 3-Sets](REDUCTION.md). It can be assessed independently of the definition of NP used here. The corresponding formal statements are [`original_x3c`](Main.lean#L150) and [`triples_fast`](Triples.lean).
 - **Lean.** Start with [`realizes_tree`](Gadget.lean), [`graph_iff`](Proof.lean) and [`smallTree`](Main.lean). These connect the degree argument to actual edges and vertex permutations, including the diameter guarantee.
